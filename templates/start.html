@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='rules.js') }}" defer></script>
+    <title>Cryptéo</title>
+</head>
+<body>
+     <canvas id="particules"></canvas>
+    <div class="hero">
+        <h1 class="bienvenue">Bienvenue</h1>
+        <p>On commence par les présentations, comment t'appelles-tu ?</p>
+        <form method="post">
+            <div class="myname"><p>Je m'appelle</p><input type="text" placeholder="Mbappe" name="name" required maxlength="15"></div>
+            <button class="q" type="submit">Poursuivre</button>
+        </form>
+    </div>
+    <style>
+        *{
+            overflow: hidden;
+        }
+    </style>
+    <script src="{{ url_for('static', filename='particules.js') }}"></script>
+</body>
+</html>

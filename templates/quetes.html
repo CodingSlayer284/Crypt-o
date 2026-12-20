@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='quetes.css') }}">
+    <script src="{{ url_for('static', filename='rules.js') }}" defer></script>
+    <title>Cryptéo - Quêtes</title>
+</head>
+<body>
+    
+ {% if rec_q3 %}
+
+      <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <button class="close" id="close" aria-label="Fermer">&times;</button>
+    <h2 id="popup-title">Bravo {{nom}} !</h2>
+    <p>Tu es passé au troisième niveau, et pour fêter ça, voici tes récompenses de palier 1.</p>
+    <div class="recompenses">
+        <div class="card">
+            
+        </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="ok">D’accord</button>
+      <button class="link" id="later">Plus tard</button>
+    </div>
+  </div>
+<style>
+    .back{
+        opacity: 0.001;
+        z-index: 10;
+    }
+    .popup{
+        background: #fff;
+    }
+</style>
+     {% endif %}
+    </body>
+    <body>
+<div class="back">
+
+
+     <canvas id="particules"></canvas>
+     <header>
+        <nav>
+            <div class="left">
+                <a href="/" style="text-transform: uppercase;">Cryptéo</a>
+            </div>
+            <div class="right">
+                
+                <form id="form-deconnexion" method="post" onsubmit="return confirm('Êtes-vous sûr ? Toute ta progression sera supprimée.');">
+                    <p>{{nom}} - NV <span style="color: #00FF9C;">{{niveau}}</span></p>
+    <button class="q" type="submit" name="deco">Se déconnecter</button>
+</form>
+            </div>
+        </nav>
+     </header>
+     <div class="pcentre">
+
+    
+    <section class="centre pc">
+        <div class="quest">
+            <h1>Niveau {{niveau}} / 30</h1>
+            <p>{{msgq}}</p>
+            <button onclick="window.location.href='quete-{{niveau + 1}}'" class="q">Quête numéro {{niveau + 1}}</button>
+        </div>
+        <div class="hello">
+            <h1>Bonjour {{nom}}</h1>
+            <p>Un ***** a été perdu, et chaque quête t'aideras à le retrouver. Es-tu prêt à commencer ?</p>
+        </div>
+    </section>
+    <div class="mobile">
+        <div class="carousel">
+  <div class="carousel-track">
+    <article class="card">
+      <h2>Bonjour {{nom}}</h2>
+      <p>Un ***** a été perdu, et chaque quête t'aideras à le retrouver. <br> Es-tu prêt à commencer ?</p>
+    </article>
+
+    <article class="card">
+      <h2>Niveau {{niveau}} / 30</h2>
+      <p class="msg">{{msgq}}</p>
+      <button onclick="window.location.href='quete-{{niveau + 1}}'" class="q">Quête numéro {{niveau + 1}}</button>
+    </article>
+  </div>
+
+  <button class="nav-btn prev" aria-label="Carte précédente">‹</button>
+  <button class="nav-btn next" aria-label="Carte suivante">›</button>
+</div>
+    </div>
+    
+    </div>
+    <div class="share">
+        <div>
+
+            <h1>Hey {{nom}}, partage ton profil à tes amis !</h1>
+            <button id="partager" class="bouton-secondaire q"
+        data-pseudo="{{ nom }}" data-niveau="{{ niveau }}">
+    Partager mon profil
+</button>
+
+
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='partage.js') }}"></script>
+    <script src="{{ url_for('static', filename='particules.js') }}"></script>
+    <script>
+        const track = document.querySelector('.carousel-track');
+const slides = track.children;
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+let index = 0;
+
+function updateCarousel() {
+  track.style.transform = `translateX(-${index * 100}%)`;
+}
+
+nextBtn.addEventListener('click', () => {
+  index = (index + 1) % slides.length;
+  updateCarousel();
+});
+
+prevBtn.addEventListener('click', () => {
+  index = (index - 1 + slides.length) % slides.length;
+  updateCarousel();
+});
+
+    </script>
+    <script>
+        (function () {
+  var overlay = document.getElementById('overlay');
+  var openBtn = document.getElementById('open');
+  var lastFocus = null;
+
+  function openPopup() {
+    lastFocus = document.activeElement;
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.getElementById('close').focus();
+  }
+  function closePopup() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  openBtn.addEventListener('click', openPopup);
+  ['close', 'ok', 'later'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', closePopup);
+  });
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closePopup(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closePopup();
+  });
+})();
+    </script>
+    <style>
+
+.overlay {
+  position: fixed; inset: 0; background: var(--overlay);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+  opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
+}
+.overlay.open { opacity: 1; visibility: visible; }
+.popup {
+  position: absolute; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; width: 100%; max-width: 26rem; padding: 1.75rem;
+   transition: transform .2s;
+  z-index: 99999;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.overlay.open .popup { transform: none; }
+.popup h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
+.close { position: absolute; top: .6rem; right: .6rem; width: 2.2rem; height: 2.2rem; border: 0; background: transparent; color: var(--muted); font-size: 1.5rem; border-radius: 6px; }
+.actions { display: flex; gap: .75rem; align-items: center; margin-top: 1.25rem; }
+.link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: .4rem; }
+@media (prefers-reduced-motion: reduce) { .overlay, .popup { transition: none; } }
+    </style>
+    </div>
+</body>
+</html>

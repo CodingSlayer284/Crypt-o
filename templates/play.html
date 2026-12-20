@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Cryptéo - Terminal</title>
+        <meta charset="utf-8">
+        <!-- include the termynal stylesheet -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='termynal.css') }}">
+        <!-- some custom styles for the page -->
+        <link href="https://fonts.googleapis.com/css?family=Fira+Mono">
+        <style>
+            body {
+                padding: 0; margin: 0;
+                background: #1a1e24;
+                width: 100%;
+                cursor: none;
+                min-height: 100vh;
+                display: -webkit-box; display: -ms-flexbox; display: flex;
+                -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+                -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+                -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+                user-select: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="pc">
+
+        
+        <!-- the termynal container -->
+        <div id="termynal" data-termynal>
+            <span data-ty="input" data-ty-prompt="{{nom}}@user:~$">crypteo</span>
+            <span data-ty data-ty-typeDelay="90">> Connexion à Cryptéo...</span>
+            <span data-ty="progress" data-ty-prompt=">"></span>
+            <span data-ty>> Accès accordé</span>
+            <span data-ty>> Êtes-vous sûr de vouloir continuer ?</span>
+            <span data-ty="input" data-ty-typeDelay="1000" data-ty-prompt="(o/n)">o</span>
+            <span data-ty="input" data-ty-prompt="admin@crypteo:~$"> Bonjour {{nom}}, le maître aimerait vous parler.</span>
+            <span data-ty="input" data-ty-prompt=">"> Executez la commande <i>chat</i> pour lui parler.</span>
+            <span data-ty="input" data-ty-typeDelay="600" data-ty-prompt="{{nom}}@user:~$">chat</span>
+            <span data-ty="input" data-ty-prompt="$"> {{nom}}...</span>
+            <span data-ty="input" data-ty-prompt="$"> On m'a dit que tu étais à la recherche du ******. Est-ce exact ?</span>
+            <span data-ty="input" data-ty-typeDelay="1000" data-ty-prompt="(o/n)">o</span>
+            <span data-ty="input" data-ty-prompt="$"> Pour le retrouver, tu devras faire façe à de nombreuses épreuves, es-tu prêt à courrir le risque ? </span>
+            <span data-ty="input" data-ty-typeDelay="1000" data-ty-prompt="(o/n)">o</span>
+            <span data-ty="input" data-ty-prompt="admin@crypteo:~$"> Conversation fermée, nous allons vous rediriger vers la première épreuve.</span>
+        </div>
+</div>
+
+        <script src="{{ url_for('static', filename='termynal.js') }}" data-termynal-container="#termynal"></script>
+<script>
+  if (window.matchMedia("(max-width: 980px)").matches) {
+    window.location.replace("/quetes");
+  } else {
+    setTimeout(() => window.location.replace("/quetes"), 70000);
+  }
+</script>
+    </body>
+</html>

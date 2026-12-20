@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='rules.js') }}" defer></script>
+    <title>Cryptéo</title>
+</head>
+<body>
+     <canvas id="particules"></canvas>
+    <div class="hero">
+        <h1 class="crpy" style="text-transform: uppercase;">Cryptéo</h1>
+        <p>Tente de survivre à toutes les quêtes</p>
+        <button class="q" id="start">Démarrer l'aventure</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='particules.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='rules.js') }}" defer></script>
+    <title>Cryptéo</title>
+</head>
+<body>
+     <canvas id="particules"></canvas>
+    <div class="hero">
+        <h1>Bonjour, {{nom}}</h1>
+        <p>Instructions de mission</p>
+<div class="carousel">
+  <div class="carousel-track">
+    <article class="card">
+      <h2>01 - Des quêtes, un ****</h2>
+      <p>Chaque quête réussie te fais gagner un niveau. Les premières sont simples, mais les dernières seront bien plus dures et t’emmèneront hors du navigateur. Trouve le ***** et une belle récompense t’attend à la fin.</p>
+    </article>
+
+    <article class="card">
+      <h2>02 - Ta progression reste sur cet appareil</h2>
+      <p>Tout est sauvegardé uniquement sur cet appareil et dans ce navigateur. Tu ne pourras pas reprendre ta partie sur un autre téléphone, un autre ordinateur ou un autre navigateur. Vider les données du navigateur ou jouer en navigation privée efface aussi ta progression.</p>
+    </article>
+
+    <article class="card">
+      <h2>03 - Se déconnecter, c’est tout perdre</h2>
+      <p>Il n’y a aucune sauvegarde en ligne. Si tu te déconnectes, ton compte est supprimé avec toute ta progression, et il sera impossible de la récupérer.</p>
+    </article>
+  </div>
+
+  <button class="nav-btn prev" aria-label="Carte précédente">‹</button>
+  <button class="nav-btn next" aria-label="Carte suivante">›</button>
+</div>
+<form method="post">
+    <button class="q" type="submit" name="startG">Commencer le jeu</button>
+</form>
+
+
+
+    </div>
+    <style>
+        .hero h1{
+            margin-bottom: 10px;
+            margin-top: 10%;
+        }
+        .hero{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+}
+.carousel {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+}
+
+.card {
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box; /* Essentiel pour que le padding ne dépasse pas les 100% */
+  padding: 2.5rem 3.5rem;
+  background: rgba(121, 121, 121, 0.12);
+  text-align: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #00FF9C;
+  font-family: "Orbitron";
+  margin-bottom: 20px;
+}
+
+.card p {
+  color: #E6EDF3;
+  line-height: 1.5;
+  text-align: justify;
+  width: 90%;
+}
+
+.card .btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background: #0066cc;
+  color: #E6EDF3;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #E6EDF3;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 2.1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-btn:hover { background: transparent; }
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.q{
+    margin-top: 20px;
+}
+@media (max-width: 980px){
+  .hero h1{
+    font-size: 2.5rem;
+    text-align: center;
+    width: 100%;
+  }
+  .carousel {
+  position: relative;
+  width: 90%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+  top: 35px;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+}
+
+.card {
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box; /* Essentiel pour que le padding ne dépasse pas les 100% */
+  padding: 10px 20px 10px 20px;
+  background: rgba(121, 121, 121, 0.12);
+  text-align: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #00FF9C;
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+
+.card p {
+  color: #E6EDF3;
+  font-family: "Open sans", monospace;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+  line-height: 1.6;
+  text-align: center;
+  width: 88%;
+  margin-bottom: 1.5rem;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.card p.msg{
+    width: 100%;
+    margin-top: -10px;
+}
+.q{
+    font-family: "Open sans";
+        font-weight: 600;
+        font-size: 1.1rem;
+        top: 50px;
+        position: relative;
+}
+.card .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  background: #0066cc;
+  color: #E6EDF3;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.card .btn:active {
+  transform: scale(0.97);
+  background: #0052a3;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #E6EDF3;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn:active { background: rgba(0, 0, 0, 0.6); }
+
+.prev { left: 4px; }
+.next { right: 4px; }
+}
+
+
+    </style>
+    <script src="{{ url_for('static', filename='particules.js') }}"></script>
+    <script>
+        const track = document.querySelector('.carousel-track');
+const slides = track.children;
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+let index = 0;
+
+function updateCarousel() {
+  track.style.transform = `translateX(-${index * 100}%)`;
+}
+
+nextBtn.addEventListener('click', () => {
+  index = (index + 1) % slides.length;
+  updateCarousel();
+});
+
+prevBtn.addEventListener('click', () => {
+  index = (index - 1 + slides.length) % slides.length;
+  updateCarousel();
+});
+
+    </script>
+</body>
+</html>

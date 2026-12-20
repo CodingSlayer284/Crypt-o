@@ -309,6 +309,9 @@ form.invF{
         font-family: "Open sans";
         font-size: 1rem;
     }
+    div.elements-inv div{
+        width: 120px;
+    }
     .pc{display: none;}
     .mobile{display: block;}
 }

@@ -1,0 +1,22 @@
+{% if theme == "vert" %}
+    <style>
+      body{
+        --theme : 0, 255, 156;
+      }
+        div.elements-inv div.el-vert{
+        border-color: rgb(0, 255, 156);
+      }
+
+    </style>
+    {% endif %}
+    {% if theme == "bleu" %}
+    <style>
+      body{
+        --theme : 3, 169, 244;
+      }
+      div.elements-inv div.el-bleu{
+        border-color: rgb(3, 169, 244);
+      }
+
+    </style>
+    {% endif %}

@@ -7,9 +7,10 @@
 
 }
 html,body{
-    background: #140A2B;
     overflow: hidden;
     min-height: 200vh;
+    --theme : 0, 255, 156;
+
 }
 body::before{
     content: "";
@@ -42,7 +43,7 @@ body::before{
     flex-direction: column;
 }
 .hero h1{
-    color: #00FF9C;
+    color: rgb(var(--theme));
     font-family: "Orbitron";
     font-size: 6rem;
 }
@@ -60,15 +61,15 @@ button.q{
     font-family: "JetBrains mono";
     border: 2px solid #ffffff00;
     color: #140A2B;
-    background-color: #00FF9C;
+    background-color: rgb(var(--theme));
     border-radius: 50px;
     transition: 250ms;
     font-weight: 500;
 }
 button.q:hover{
     background: transparent;
-    border-color: #00FF9C;
-    color: #00FF9C;
+    border-color: rgb(var(--theme));
+    color: rgb(var(--theme));
 }
 form{
     margin: 0px 0px 15px 0px;

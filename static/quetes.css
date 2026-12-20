@@ -20,7 +20,6 @@ nav{
     padding: 20px;
 }
 nav .left a{
-    color: #00FF9C;
     text-decoration: none;
     font-family: "Orbitron";
     font-size: 2.3rem;
@@ -61,7 +60,7 @@ nav .right button{
         }
         .centre h1{
             font-size: 3rem;
-            color: #00FF9C;
+            color: rgb(var(--theme));
             font-family: "Orbitron";
             margin-bottom: 5px;
         }
@@ -134,7 +133,7 @@ nav .right button{
 .card h2 {
   margin-top: 0;
   margin-bottom: 1rem;
-  color: #00FF9C;
+  color: rgb(var(--theme));
   font-family: "Orbitron", sans-serif;
   font-size: 1.7rem;
   line-height: 1.2;
@@ -205,6 +204,51 @@ nav .right button{
 
 .prev { left: 4px; }
 .next { right: 4px; }
+.clr-theme{
+    color: rgb(var(--theme));
+}
+div.elements-inv{
+    display: flex;
+    background-color: transparent;
+    height: 120px;
+    padding: 0px;
+    gap: 20px;
+    margin-top: 15px;
+    overflow: scroll;
+}
+div.elements-inv div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 120px;
+    height: 120px;
+    padding: 5px;
+    gap: 10px;
+    cursor: pointer;
+    border: 2px solid;
+    border-color: transparent;
+    transition: 250ms;
+    border-radius: 16px;
+}
+div.elements-inv div:hover{
+    border-color: #e6edf35d;
+}
+div.elements-inv div p{
+    margin-bottom: 0px;
+    font-size: 1rem;
+}
+div.elements-inv div img{
+    width: 60px;
+}
+button.invS{
+    border: 0px;
+    background-color: transparent;
+}
+form.invF{
+    margin: 0;
+    padding: 0;
+}
 /* plus petit que 1320px */
 @media (max-width : 1320px){
     .pcentre{

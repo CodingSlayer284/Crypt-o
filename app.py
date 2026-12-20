@@ -1,7 +1,7 @@
 import os
 import unicodedata
 from dotenv import load_dotenv
-from flask import Flask, render_template, request, session, redirect
+from flask import Flask, render_template, request, session, redirect, render_template_string
 from jinja2 import TemplateNotFound
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -10,10 +10,6 @@ load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
-
-class ZeroTrue(int):
-    def __bool__(self):
-        return True
 
 def normaliser(texte):
     if not texte:
@@ -61,18 +57,33 @@ def play():
 @app.route("/quetes", methods=["GET", "POST"])
 def quest1():
     afficher_message_q3 = False
+    inventaire = session.get("inventaire", [])
+    inventaire.append("Vert")
+    session['inventaire'] = inventaire
     if session.get("jouable"):
         if request.method == "POST" and "deco" in request.form:
             session.clear()
             return redirect("/")
-        if request.args.get("rep") == "q3":
+        if request.args.get("rep") == "q3" and session.get('recompense-possible3'):
              afficher_message_q3 = True
+        if request.method == "POST" and "okay" in request.form:
+             afficher_message_q3 = False
+             session.pop('recompense-possible3')
+             inventaire.append("Bleu")
+             session['inventaire'] = inventaire
+             return redirect('/')
+        if request.method == "POST" and "vert" in request.form:
+             session['theme'] = "vert"
+             return redirect("/")
+        if request.method == "POST" and "bleu" in request.form and session.get('quete') >= 4:
+             session['theme'] = "bleu"
+             return redirect("/")
         if not session.get('quete'):
              session['quete'] = 1
         message_quete = f"Tu es niveau {session['quete'] - 1}, ta {session['quete']}e quête t'attend !"
         if session.get('quete') == 1:
              message_quete = f"Ta première quête t'attends, envole toi !"
-        return render_template("quetes.html", nom=session.get('nom'), niveau=session.get('quete') -1, msgq=message_quete, rec_q3=afficher_message_q3)
+        return render_template("quetes.html", nom=session.get('nom'), niveau=session.get('quete') -1, msgq=message_quete, rec_q3=afficher_message_q3, inventaire=session.get('inventaire'), theme=session.get('theme'))
     else:
             return redirect("/")
 
@@ -117,6 +128,7 @@ def quete3():
      maintenant = datetime.now(ZoneInfo("Europe/Paris"))
      heure = maintenant.hour
      correct_resp3 = os.getenv("Q3")
+     q3 = os.getenv("QUESTION3")
      resp3 = request.form.get("rep")
      if session.get('quete') != 3:
           return redirect("/")
@@ -127,11 +139,11 @@ def quete3():
                session['quete'] = 4
                session['fauxq3'] = False
                session['correctq3'] = True
-               session['recompense'] = ["Fragment de la nuit"]
+               session['recompense-possible3'] = True
           else:
                session['fauxq3'] = True
                return redirect("/quete-3")
-        return render_template("quete-3.html", faux=session.get('fauxq3'), resp=resp3, correct=session.get('correctq3'), name=session.get("nom"), heure=heure)
+        return render_template("quete-3.html", faux=session.get('fauxq3'), resp=resp3, correct=session.get('correctq3'), name=session.get("nom"), heure=heure, q3=q3)
 
 @app.route("/quete-4", methods=["GET", "POST"])
 def quete4():
@@ -149,7 +161,7 @@ def quete4():
           else:
                session['fauxq4'] = True
                return redirect("/quete-4")
-        return render_template("quete-4.html", faux=session.get('fauxq4'), resp=resp4, correct=session.get('correctq4'), name=session.get("nom"))
+        return render_template("quete-4.html", faux=session.get('fauxq4'), resp=resp4, correct=session.get('correctq4'), name=session.get("nom"), theme=session.get('theme'))
      
 @app.route("/")
 def index():
@@ -157,6 +169,10 @@ def index():
         return redirect('/discover')
     else:
         return render_template("index.html")
+@app.route("/set_theme")
+def maison():
+     return redirect("/")
+
 @app.route("/<path:page>")
 def afficher(page):
     try:

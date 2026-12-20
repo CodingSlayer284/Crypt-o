@@ -3,7 +3,7 @@
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
-    const COULEUR = "0, 255, 156";
+    const COULEUR = getComputedStyle(document.body).getPropertyValue("--theme");;
     let largeur, hauteur, points;
 
     function nombreDePoints() {

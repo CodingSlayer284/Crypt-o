@@ -1,0 +1,36 @@
+<div class="elements-inv">
+              {% if "Vert" in inventaire %}
+              {% if theme != "vert" %}
+              <form class="invF" method="post">
+                <button class="invS" name="vert" type="submit">
+<div class="el el-vert">
+                <img src="{{url_for('static', filename='images/vert.png')}}" alt="">
+                <p>T-Vert</p>
+              </div>
+                </button>
+              </form>
+              {% else %}
+              <div class="el el-vert">
+                <img src="{{url_for('static', filename='images/vert.png')}}" alt="">
+                <p>T-Vert</p>
+              </div>
+              {% endif %}
+              {% endif %}
+              {% if "Bleu" in inventaire %}
+              {% if theme != "bleu" %}
+              <form method="post" class="invF">
+                <button class="invS" name="bleu">
+                  <div class="el el-bleu">
+                <img src="{{url_for('static', filename='images/blue.png')}}" alt="">
+                <p>T-Bleu</p>
+              </div>
+                </button>
+              </form>
+              {% else %}
+              <div class="el el-bleu">
+                <img src="{{url_for('static', filename='images/blue.png')}}" alt="">
+                <p>T-Bleu</p>
+              </div>
+              {% endif %}
+              {% endif %}
+            </div>

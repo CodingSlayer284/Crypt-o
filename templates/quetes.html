@@ -8,36 +8,39 @@
     <script src="{{ url_for('static', filename='rules.js') }}" defer></script>
     <title>Cryptéo - Quêtes</title>
 </head>
-<body>
     
- {% if rec_q3 %}
 
+    <body>
+       {% if rec_q3 %}
+      <div class="onN">
+
+     
       <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
-    <button class="close" id="close" aria-label="Fermer">&times;</button>
-    <h2 id="popup-title">Bravo {{nom}} !</h2>
-    <p>Tu es passé au troisième niveau, et pour fêter ça, voici tes récompenses de palier 1.</p>
+    <h1 id="popup-title">Bravo {{nom}} !</h1>
+    <p>Tu es passé au troisième niveau, et pour fêter ça, voici une récompense.</p>
     <div class="recompenses">
         <div class="card">
-            
+            <img src="{{url_for('static', filename='images/blue.png')}}" alt="">
+            <h1>T-Bleu</h1>
         </div>
     </div>
     <div class="actions">
-      <button class="btn" id="ok">D’accord</button>
-      <button class="link" id="later">Plus tard</button>
+      <form method="post">
+
+        <button class="btn q" name="okay" id="ok">Accepter le cadeau</button>
+      </form>
     </div>
   </div>
 <style>
     .back{
-        opacity: 0.001;
-        z-index: 10;
+        opacity: 0.06;
+        z-index: 0;
+        position: relative;
     }
-    .popup{
-        background: #fff;
-    }
+   
 </style>
+ </div>
      {% endif %}
-    </body>
-    <body>
 <div class="back">
 
 
@@ -45,12 +48,12 @@
      <header>
         <nav>
             <div class="left">
-                <a href="/" style="text-transform: uppercase;">Cryptéo</a>
+                <a href="/" class="clr-theme" style="text-transform: uppercase;">Cryptéo</a>
             </div>
             <div class="right">
                 
-                <form id="form-deconnexion" method="post" onsubmit="return confirm('Êtes-vous sûr ? Toute ta progression sera supprimée.');">
-                    <p>{{nom}} - NV <span style="color: #00FF9C;">{{niveau}}</span></p>
+                <form id="form-deconnexion" method="post" onsubmit="return confirm('Êtes-vous sûr ? Toute votre progression sera supprimée.');">
+                    <p>{{nom}} - NV <span class="clr-theme">{{niveau}}</span></p>
     <button class="q" type="submit" name="deco">Se déconnecter</button>
 </form>
             </div>
@@ -65,24 +68,43 @@
             <p>{{msgq}}</p>
             <button onclick="window.location.href='quete-{{niveau + 1}}'" class="q">Quête numéro {{niveau + 1}}</button>
         </div>
+        {% if niveau < 1 %}
         <div class="hello">
             <h1>Bonjour {{nom}}</h1>
             <p>Un ***** a été perdu, et chaque quête t'aideras à le retrouver. Es-tu prêt à commencer ?</p>
         </div>
+        {% else %}
+        <div class="hello">
+            <h1>Inventaire de {{nom}}</h1>
+            {% include "inv.html" %}
+        </div>
+        {% endif %}
     </section>
+    
     <div class="mobile">
         <div class="carousel">
   <div class="carousel-track">
-    <article class="card">
+    
+      {% if niveau < 1 %}
+      <article class="card">
       <h2>Bonjour {{nom}}</h2>
       <p>Un ***** a été perdu, et chaque quête t'aideras à le retrouver. <br> Es-tu prêt à commencer ?</p>
     </article>
-
+    {% endif %}
     <article class="card">
       <h2>Niveau {{niveau}} / 30</h2>
       <p class="msg">{{msgq}}</p>
       <button onclick="window.location.href='quete-{{niveau + 1}}'" class="q">Quête numéro {{niveau + 1}}</button>
     </article>
+    {% if niveau > 1 %}
+     <article class="card">
+            <h2>Inventaire de {{nom}}</h2>
+            {% include "inv.html" %}
+          </article>
+    {% endif %}
+
+
+    
   </div>
 
   <button class="nav-btn prev" aria-label="Carte précédente">‹</button>
@@ -104,7 +126,6 @@
         </div>
     </div>
     <script src="{{ url_for('static', filename='partage.js') }}"></script>
-    <script src="{{ url_for('static', filename='particules.js') }}"></script>
     <script>
         const track = document.querySelector('.carousel-track');
 const slides = track.children;
@@ -164,20 +185,64 @@ prevBtn.addEventListener('click', () => {
 }
 .overlay.open { opacity: 1; visibility: visible; }
 .popup {
-  position: absolute; background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; width: 100%; max-width: 26rem; padding: 1.75rem;
+  position: absolute;
+  border-radius: 10px; width: 100%; padding: 1.75rem;
    transition: transform .2s;
   z-index: 99999;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
 }
 .overlay.open .popup { transform: none; }
-.popup h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
 .close { position: absolute; top: .6rem; right: .6rem; width: 2.2rem; height: 2.2rem; border: 0; background: transparent; color: var(--muted); font-size: 1.5rem; border-radius: 6px; }
 .actions { display: flex; gap: .75rem; align-items: center; margin-top: 1.25rem; }
 .link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: .4rem; }
+ .onN{
+      position: absolute;
+      z-index: 2;
+      width: 100%;
+      height: 100vh;
+    }
+    .popup{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: 0px 0px 80px #00ff9da2;
+        background-color: #140A2B;
+        max-width: 30%;
+        transition: none;
+    }
+    .popup h1{
+      color: #00FF9C;
+      font-family: "Orbitron";
+    }
+    .popup h1#popup-title{
+      font-size: 2.6rem;
+      text-align: center;
+    }
+    .popup p{
+      font-family: "JetBrains Mono";
+    }
+    .popup img{
+      width: 80px;
+    }
+    .actions{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .popup form{
+      width: 100%;
+    }
+    .actions button{
+      width: 100%;
+    }
 @media (prefers-reduced-motion: reduce) { .overlay, .popup { transition: none; } }
     </style>
+    
+    {% include "set_theme.html" %}
+    
     </div>
+    <script src="{{ url_for('static', filename='particules.js') }}"></script>
+
 </body>
 </html>

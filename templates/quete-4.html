@@ -12,14 +12,14 @@
 </head>
 <body>
     <div class="hero">
-        <h1 class="crpy" style="text-transform: uppercase;">Quête 4 - Cubes</h1>
-        <p></p>
+        <h1 class="crpy" style="text-transform: uppercase;">Quête 4 - Le souvenir</h1>
+        <p>Message du Maître : <br><br> <i>Salut {{name}}, je joue à minecraft actuellement, mais je ne sais plus combien de diamants il me faut pour fabriquer une table d'enchantement. Pourrais-tu m'aider ?</i></p>
         <form method="post">
-            <div class="myname"><p>Réponse</p> <input type="text" placeholder="" name="rep"></div>
+            <div class="myname"><p>Diamants nécéssaires :</p> <input type="text" placeholder="" name="rep"></div>
             <button class="q" type="submit">Envoyer</button>
         </form>
         {% if correct %}
-        <p style="color: #00FF9C;">Bravo {{name}}, tu es passé niveau 3 ! Retour à la maison...</p>
+        <p style="color: rgb(var(--theme));">Bravo {{name}}, tu es passé niveau 4 ! Retour à la maison...</p>
         <script>
             setTimeout(() => {
                 window.location.href = "/";
@@ -43,10 +43,18 @@
         .hero p{
             font-size: 1.2rem;
             text-align: center;
+            width: 60%;
+        }
+        .hero p i{
+            user-select: text;
+            text-align: start;
         }
         .link{
-            color: #00FF9C;
-            text-decoration: underline 1px solid #00FF9C;
+            color: rgb(var(--theme));
+            text-decoration: underline 1px solid rgb(var(--theme));
+        }
+        .myname p{
+            width: 100%;
         }
         @media (max-width: 980px){
             .hero h1{
@@ -59,6 +67,7 @@
         }
         }
     </style>
+    {% include "set_theme.html" %}
     <script src="{{ url_for('static', filename='particules.js') }}"></script>
 </body>
 </html>

@@ -96,7 +96,7 @@
       <p class="msg">{{msgq}}</p>
       <button onclick="window.location.href='quete-{{niveau + 1}}'" class="q">Quête numéro {{niveau + 1}}</button>
     </article>
-    {% if niveau > 1 %}
+    {% else %}
      <article class="card">
             <h2>Inventaire de {{nom}}</h2>
             {% include "inv.html" %}

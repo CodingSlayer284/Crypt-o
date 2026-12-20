@@ -1,5 +1,2 @@
-unicodedata
-dotenv
+python-dotenv
 flask
-datetime
-zoneinfo

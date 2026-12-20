@@ -1,7 +1,7 @@
 import os
 import unicodedata
 from dotenv import load_dotenv
-from flask import Flask, render_template, request, session, redirect, render_template_string
+from flask import Flask, render_template, request, session, redirect
 from jinja2 import TemplateNotFound
 from datetime import datetime
 from zoneinfo import ZoneInfo

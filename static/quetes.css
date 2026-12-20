@@ -215,13 +215,14 @@ div.elements-inv{
     gap: 20px;
     margin-top: 15px;
     overflow: scroll;
+    width: 100%;
 }
 div.elements-inv div{
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    width: 120px;
+    width: 200px;
     height: 120px;
     padding: 5px;
     gap: 10px;

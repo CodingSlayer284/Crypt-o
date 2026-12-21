@@ -107,6 +107,7 @@ def quete1():
                session['quete'] = 2
                session['fauxq1'] = False
                session['correctq1'] = True
+               session['theme'] = "vert"
           else:
                session['fauxq1'] = True
                return redirect("/quete-1")

@@ -3,13 +3,20 @@ import unicodedata
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, session, redirect
 from jinja2 import TemplateNotFound
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY")
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"] 
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=400)
+app.config["SESSION_REFRESH_EACH_REQUEST"] = True
+
+
+@app.before_request
+def session_permanante():
+     session.permanent = True
 
 def normaliser(texte):
     if not texte:

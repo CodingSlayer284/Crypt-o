@@ -23,13 +23,43 @@
     <div class="recompenses">
         <div class="card">
             <img src="{{url_for('static', filename='images/blue.png')}}" alt="">
-            <h1>T-Bleu</h1>
+            <h1 style="color: rgb(3, 169, 244);">T-Bleu</h1>
         </div>
     </div>
     <div class="actions">
       <form method="post">
 
         <button class="btn q" name="okay" id="ok">Accepter le cadeau</button>
+      </form>
+    </div>
+  </div>
+<style>
+    .back{
+        opacity: 0.06;
+        z-index: 0;
+        position: relative;
+    }
+   
+</style>
+ </div>
+     {% endif %}
+     {% if rec_q5 %}
+      <div class="onN">
+
+     
+      <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <h1 id="popup-title">Bravo {{nom}} !</h1>
+    <p>Tu as trouvé le code de César, et pour fêter ça, voici une récompense.</p>
+    <div class="recompenses">
+        <div class="card">
+            <img src="{{url_for('static', filename='images/jaune.png')}}" alt="">
+            <h1 style="color: rgb(248, 238, 99);">T-Jaune</h1>
+        </div>
+    </div>
+    <div class="actions">
+      <form method="post">
+
+        <button class="btn q" name="okay2" id="ok">Accepter le cadeau</button>
       </form>
     </div>
   </div>
@@ -208,13 +238,13 @@ prevBtn.addEventListener('click', () => {
         display: flex;
         flex-direction: column;
         gap: 10px;
-        box-shadow: 0px 0px 80px #00ff9da2;
+        box-shadow: 0px 0px 80px rgb(var(--theme));
         background-color: #140A2B;
         max-width: 30%;
         transition: none;
     }
     .popup h1{
-      color: #00FF9C;
+      color: rgb(var(--theme));
       font-family: "Orbitron";
     }
     .popup h1#popup-title{

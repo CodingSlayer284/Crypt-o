@@ -64,6 +64,7 @@ def play():
 @app.route("/quetes", methods=["GET", "POST"])
 def quest1():
     afficher_message_q3 = False
+    afficher_message_q5 = False
     inventaire = session.get("inventaire", [])
     inventaire.append("Vert")
     session['inventaire'] = inventaire
@@ -79,18 +80,29 @@ def quest1():
              inventaire.append("Bleu")
              session['inventaire'] = inventaire
              return redirect('/')
+        if request.args.get("rep") == "q5" and session.get('recompense-possible5'):
+                     afficher_message_q5 = True
+        if request.method == "POST" and "okay2" in request.form:
+               afficher_message_q5 = False
+               session.pop('recompense-possible5')
+               inventaire.append("Jaune")
+               session['inventaire'] = inventaire
+               return redirect('/')
         if request.method == "POST" and "vert" in request.form:
              session['theme'] = "vert"
              return redirect("/")
         if request.method == "POST" and "bleu" in request.form and session.get('quete') >= 4:
              session['theme'] = "bleu"
              return redirect("/")
+        if request.method == "POST" and "jaune" in request.form and session.get('quete') >= 6:
+                     session['theme'] = "jaune"
+                     return redirect("/")
         if not session.get('quete'):
              session['quete'] = 1
         message_quete = f"Tu es niveau {session['quete'] - 1}, ta {session['quete']}e quête t'attend !"
         if session.get('quete') == 1:
              message_quete = f"Ta première quête t'attends, envole toi !"
-        return render_template("quetes.html", nom=session.get('nom'), niveau=session.get('quete') -1, msgq=message_quete, rec_q3=afficher_message_q3, inventaire=session.get('inventaire'), theme=session.get('theme'))
+        return render_template("quetes.html", nom=session.get('nom'), niveau=session.get('quete') -1, msgq=message_quete, rec_q3=afficher_message_q3, rec_q5=afficher_message_q5, inventaire=session.get('inventaire'), theme=session.get('theme'))
     else:
             return redirect("/")
 
@@ -170,6 +182,25 @@ def quete4():
                session['fauxq4'] = True
                return redirect("/quete-4")
         return render_template("quete-4.html", faux=session.get('fauxq4'), resp=resp4, correct=session.get('correctq4'), name=session.get("nom"), theme=session.get('theme'))
+
+@app.route("/quete-5", methods=["GET", "POST"])
+def quete5():
+     correct_resp5 = os.getenv("Q5")
+     resp5 = request.form.get("rep")
+     if session.get('quete') != 5:
+          return redirect("/")
+     else:
+        if request.method == "POST":
+          session['fauxq5'] = False
+          if normaliser(correct_resp5) in normaliser(resp5):
+               session['quete'] = 6
+               session['fauxq5'] = False
+               session['correctq5'] = True
+               session['recompense-possible5'] = True
+          else:
+               session['fauxq5'] = True
+               return redirect("/quete-5")
+        return render_template("quete-5.html", faux=session.get('fauxq5'), resp=resp5, correct=session.get('correctq5'), name=session.get("nom"), theme=session.get('theme'))
      
 @app.route("/")
 def index():
@@ -186,7 +217,7 @@ def afficher(page):
     try:
         return render_template(f'{page}.html')
     except TemplateNotFound:
-        return render_template("404.html"), 404
+        return render_template("404.html", theme=session.get('theme')), 404
 
 if __name__ == "__main__":
     app.run(debug=True)

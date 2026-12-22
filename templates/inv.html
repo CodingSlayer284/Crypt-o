@@ -1,5 +1,9 @@
 <div class="elements-inv">
+
+
+
               {% if "Vert" in inventaire %}
+
               {% if theme != "vert" %}
               <form class="invF" method="post">
                 <button class="invS" name="vert" type="submit">
@@ -10,13 +14,25 @@
                 </button>
               </form>
               {% else %}
+              <div>
+
               <div class="el el-vert">
                 <img src="{{url_for('static', filename='images/vert.png')}}" alt="">
                 <p>T-Vert</p>
               </div>
+              </div>
+
               {% endif %}
+
               {% endif %}
+
+
+
+
+
               {% if "Bleu" in inventaire %}
+
+
               {% if theme != "bleu" %}
               <form method="post" class="invF">
                 <button class="invS" name="bleu">
@@ -27,10 +43,46 @@
                 </button>
               </form>
               {% else %}
+              <div>
+
               <div class="el el-bleu">
                 <img src="{{url_for('static', filename='images/blue.png')}}" alt="">
                 <p>T-Bleu</p>
               </div>
+              </div>
+
               {% endif %}
+
+
               {% endif %}
+
+
+
+
+
+              {% if "Jaune" in inventaire %}
+
+
+              {% if theme != "jaune" %}
+              <form method="post" class="invF">
+                <button class="invS" name="jaune">
+                  <div class="el el-jaune">
+                <img src="{{url_for('static', filename='images/jaune.png')}}" alt="">
+                <p>T-Jaune</p>
+              </div>
+                </button>
+              </form>
+              {% else %}
+              <div>
+ <div class="el el-jaune">
+                <img src="{{url_for('static', filename='images/jaune.png')}}" alt="">
+                <p>T-Jaune</p>
+              </div>
+              </div>
+             
+              {% endif %}
+
+              
+              {% endif %}
+
             </div>

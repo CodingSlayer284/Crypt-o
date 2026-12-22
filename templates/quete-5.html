@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#140A2B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="back-translucent">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='quete.css') }}">
+    <script src="{{ url_for('static', filename='rules.js') }}" defer></script>
+    <title>Cryptéo - Quête 5</title>
+</head>
+<body>
+    <div class="hero">
+        <h1 class="crpy" style="text-transform: uppercase;">Quête 5 - Le souvenir</h1>
+        <p>Message du Maître : <br> <i>Merci pour la table d'enchantement, mais j'y vois inscrit un message, pourrais-tu le décrypter ? <br><br> <i style="text-transform: uppercase; user-select: text;">"Vdylwdu"</i></i></p>
+        <form method="post">
+            <div class="myname"><p>Message :</p> <input type="text" placeholder="" name="rep"></div>
+            <button class="q" type="submit">Envoyer</button>
+        </form>
+        {% if correct %}
+        <p style="color: rgb(var(--theme));">Bravo {{name}}, tu es passé niveau 5 ! Retour à la maison...</p>
+        <script>
+            setTimeout(() => {
+                window.location.href = "quetes?rep=q5";
+            }, 3000)
+        </script>
+        {% elif faux %}
+        <p style="color: #ff5252;">Mauvaise réponse...</p>
+        {% endif %}
+    </div>
+    
+    {% include "set_theme.html" %}
+    <script src="{{ url_for('static', filename='particules.js') }}"></script>
+</body>
+</html>

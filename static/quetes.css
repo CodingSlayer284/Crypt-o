@@ -232,7 +232,7 @@ div.elements-inv div{
     transition: 250ms;
     border-radius: 16px;
 }
-div.elements-inv div:hover{
+div.elements-inv div.el:hover{
     border-color: #e6edf35d;
 }
 div.elements-inv div p{
